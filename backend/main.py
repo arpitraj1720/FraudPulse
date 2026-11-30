@@ -48,7 +48,7 @@ app = FastAPI(
 app.add_middleware(
     CORSMiddleware,
     allow_origins=["*"],
-    allow_credentials=True,
+    allow_credentials=False,
     allow_methods=["*"],
     allow_headers=["*"],
 )
@@ -320,7 +320,12 @@ def replay_scenario(scenario_id: str) -> Dict[str, Any]:
         raise HTTPException(status_code=404, detail=str(e))
 
     account_id = scenario["account_id"]
+    # Reset sequence & graph state for all senders in the scenario so repeated replays stay deterministic
+    graph_risk_engine.reset()
     sequence_engine.reset(account_id)
+    for tx in scenario["transactions"]:
+        if "sender" in tx and tx["sender"] != account_id:
+            sequence_engine.reset(tx["sender"])
 
     step_results = []
 
