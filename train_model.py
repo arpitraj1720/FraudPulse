@@ -211,7 +211,7 @@ def main() -> None:
         subsample=0.8,
         colsample_bytree=0.8,
         random_state=RANDOM_STATE,
-        n_jobs=-1,
+        n_jobs=1,
         verbose=-1,
     )
     print("Training LightGBM GBDT Classifier ...")
