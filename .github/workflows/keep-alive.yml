@@ -2,8 +2,8 @@ name: Keep Render Service Awake
 
 on:
   schedule:
-    # Render Free tier spins down after 15 minutes of inactivity
-    - cron: "*/10 * * * *"
+    # Ping every 5 min so even with GitHub cron jitter it usually hits before Render's 15-min sleep
+    - cron: "*/5 * * * *"
   workflow_dispatch:
 
 jobs:
