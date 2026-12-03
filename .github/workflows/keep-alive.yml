@@ -18,6 +18,6 @@ jobs:
             echo "FRAUDPULSE_URL repo variable is not set yet. Skipping ping."
             exit 0
           fi
-          curl -fsS --max-time 30 "${APP_URL%/}/api/health"
+          curl -fsS --max-time 90 --retry 2 --retry-delay 5 "${APP_URL%/}/api/health"
           echo ""
           echo "Keep-alive ping succeeded."
